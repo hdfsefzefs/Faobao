@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法堡 FABAO — 法式手工漢堡</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* ══ THEME TOKENS ══ */
+:root { --gold:#c9a84c; --gold2:#e8c96e; --red:#9b2a2a; --t:.35s ease; }
+
+[data-theme="dark"] {
+  --bg:#0d0c0a; --bg2:#131210; --bg3:#1a1815; --bg4:#222018;
+  --cream:#f0e8d8; --text:#d4cabb; --muted:#6b6358;
+  --border:rgba(201,168,76,.15); --hover:rgba(201,168,76,.06);
+  --nav:rgba(13,12,10,.93); --tag:rgba(201,168,76,.1);
+}
+[data-theme="light"] {
+  --bg:#faf8f4; --bg2:#f0ebe0; --bg3:#e6dece; --bg4:#d9d0bc;
+  --cream:#1a1610; --text:#3a3228; --muted:#7a6e5e;
+  --border:rgba(120,85,20,.18); --hover:rgba(120,85,20,.06);
+  --nav:rgba(250,248,244,.93); --tag:rgba(120,85,20,.1);
+}
+
+/* ══ BASE ══ */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Serif TC',serif;overflow-x:hidden;transition:background var(--t),color var(--t);}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 3rem;
+  background:var(--nav);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  transition:background var(--t),border-color var(--t);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.1em;color:var(--gold);text-decoration:none;line-height:1;}
+.logo small{display:block;font-family:'Noto Serif TC',serif;font-size:.52rem;letter-spacing:.4em;color:var(--muted);margin-top:1px;}
+.nav-r{display:flex;align-items:center;gap:2rem;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--text);text-decoration:none;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;transition:color .25s;}
+.nav-links a:hover{color:var(--gold);}
+
+/* theme toggle */
+.tog{display:flex;background:var(--bg3);border:1px solid var(--border);border-radius:99px;padding:.28rem;gap:.2rem;transition:background var(--t);}
+.tog-btn{width:28px;height:28px;border-radius:50%;border:none;background:transparent;cursor:pointer;font-size:.82rem;display:flex;align-items:center;justify-content:center;transition:background .22s;color:var(--text);}
+.tog-btn.on{background:var(--gold);color:#0d0c0a;}
+
+/* ══ HERO ══ */
+.hero{position:relative;height:100vh;min-height:580px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg);}
+[data-theme="dark"] .hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 65%,rgba(201,168,76,.08) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 80% 15%,rgba(155,42,42,.06) 0%,transparent 60%);}
+[data-theme="light"] .hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 65%,rgba(180,130,30,.05) 0%,transparent 70%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);}
+.hero-c{position:relative;z-index:2;text-align:center;animation:fadeUp 1.1s cubic-bezier(.22,1,.36,1) both;}
+.eyebrow{font-size:.67rem;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;opacity:.85;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,15vw,13rem);line-height:.88;letter-spacing:.04em;color:var(--cream);}
+[data-theme="dark"] .hero-title{text-shadow:0 0 100px rgba(201,168,76,.18);}
+.hero-title em{color:var(--gold);font-style:normal;display:block;font-size:.42em;letter-spacing:.38em;}
+.tagline{margin-top:1.8rem;font-size:.87rem;letter-spacing:.12em;color:var(--muted);font-weight:300;}
+.hero-cta{margin-top:2.8rem;display:inline-flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--muted);font-size:.62rem;letter-spacing:.3em;animation:bounce 2.2s infinite;}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--gold),transparent);}
+
+/* ══ BUTTONS ══ */
+.btn{display:inline-block;padding:.85rem 2.2rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;font-family:'Noto Serif TC',serif;cursor:pointer;border:none;transition:all .28s;}
+.btn-gold{background:var(--gold);color:#0d0c0a;font-weight:500;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.3);}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+.btn-outline:hover{background:rgba(201,168,76,.08);}
+
+/* ══ SHARED ══ */
+.sec-head{text-align:center;margin-bottom:4rem;}
+.sec-eye{font-size:.63rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;opacity:.85;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--cream);}
+.div-row{display:flex;align-items:center;gap:1.2rem;max-width:1100px;margin:0 auto;padding:0 3rem;}
+.div-line{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);}
+.div-dia{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);opacity:.55;flex-shrink:0;}
+
+/* ══ STORY ══ */
+#story{background:var(--bg);transition:background var(--t);}
+.story-in{padding:7rem 3rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.badge{display:inline-block;padding:.35rem 1rem;border:1px solid var(--gold);font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;}
+.story-in h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.5vw,2.8rem);line-height:1.35;color:var(--cream);margin-bottom:1.8rem;}
+.story-in h2 em{color:var(--gold);font-style:italic;}
+.story-in p{font-size:.9rem;line-height:2;color:var(--text);font-weight:300;margin-bottom:1.2rem;}
+.sf{width:100%;aspect-ratio:4/5;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;position:relative;overflow:hidden;transition:background var(--t),border-color var(--t);}
+.sf::before{content:'';position:absolute;inset:14px;border:1px solid var(--border);pointer-events:none;}
+.sf-icon{font-size:5rem;}
+.sf-lbl{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.35em;color:var(--gold);opacity:.55;}
+.corn{position:absolute;width:18px;height:18px;border-color:var(--gold);border-style:solid;opacity:.45;}
+.tl{top:7px;left:7px;border-width:1px 0 0 1px}.tr{top:7px;right:7px;border-width:1px 1px 0 0}
+.bl{bottom:7px;left:7px;border-width:0 0 1px 1px}.br{bottom:7px;right:7px;border-width:0 1px 1px 0}
+
+/* ══ PILLARS ══ */
+.pillars{padding:5rem 3rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.pillar{text-align:center;padding:2.5rem 1.8rem;border:1px solid var(--border);transition:border-color .3s,background .3s;}
+.pillar:hover{border-color:var(--gold);background:var(--hover);}
+.p-icon{font-size:2.2rem;margin-bottom:1.2rem;}
+.pillar h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:.8rem;}
+.pillar p{font-size:.8rem;line-height:1.9;color:var(--muted);font-weight:300;}
+
+/* ══ MENU ══ */
+#menu{background:var(--bg2);padding:6rem 3rem;transition:background var(--t);}
+.tabs{display:flex;justify-content:center;gap:.5rem;margin-bottom:3.5rem;flex-wrap:wrap;}
+.tab{padding:.55rem 1.5rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:'Noto Serif TC',serif;transition:all .25s;}
+.tab:hover{color:var(--gold);border-color:var(--gold);}
+.tab.on{background:var(--gold);color:#0d0c0a;border-color:var(--gold);font-weight:500;}
+.panel{display:none;}
+.panel.on{display:grid;}
+
+/* burger grid */
+.bg-grid{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.5px;max-width:1100px;margin:0 auto;}
+.mc{background:var(--bg3);padding:2.2rem;border:1px solid var(--border);position:relative;overflow:hidden;transition:all .32s;}
+.mc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),var(--red));transform:scaleX(0);transform-origin:left;transition:transform .32s;}
+.mc:hover::after{transform:scaleX(1);}
+.mc:hover{background:var(--hover);border-color:rgba(201,168,76,.25);}
+.ctag{display:inline-block;padding:.18rem .7rem;background:var(--tag);color:var(--gold);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:1rem;border:1px solid var(--border);}
+.mc h3{font-family:'Playfair Display',serif;font-size:1.12rem;color:var(--cream);margin-bottom:.7rem;}
+.mc h3 small{display:block;font-family:'Noto Serif TC',serif;font-size:.63rem;letter-spacing:.2em;color:var(--muted);font-weight:300;margin-top:2px;}
+.mc p{font-size:.79rem;line-height:1.85;color:var(--muted);font-weight:300;}
+.cb{display:flex;justify-content:space-between;align-items:flex-end;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--border);}
+.cprice{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.05em;color:var(--gold);}
+.cprice small{font-family:'Noto Serif TC',serif;font-size:.68rem;color:var(--muted);display:block;letter-spacing:.1em;}
+.cbadge{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.35);padding:.2rem .6rem;}
+
+/* two-col panel */
+.two-col{grid-template-columns:1fr 1fr;gap:3rem;max-width:1100px;margin:0 auto;align-items:start;}
+.mls h4{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.15em;color:var(--gold);margin-bottom:1.5rem;padding-bottom:.8rem;border-bottom:1px solid var(--border);}
+.mli{display:flex;justify-content:space-between;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--border);gap:1rem;}
+.mli:last-child{border-bottom:none;}
+.mi{flex:1;}
+.iname{font-size:.88rem;color:var(--cream);font-family:'Playfair Display',serif;}
+.iname small{display:block;font-family:'Noto Serif TC',serif;font-size:.62rem;letter-spacing:.2em;color:var(--muted);font-weight:300;margin-top:3px;}
+.idesc{font-size:.75rem;color:var(--muted);line-height:1.7;margin-top:4px;font-weight:300;}
+.iprice{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:var(--gold);white-space:nowrap;flex-shrink:0;text-align:right;}
+
+/* upgrades */
+.up-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto;}
+.upc{background:var(--bg3);border:1px solid var(--border);padding:2rem;text-align:center;transition:border-color .3s;}
+.upc:hover{border-color:var(--gold);}
+.upc-icon{font-size:2rem;margin-bottom:1rem;}
+.upc h4{font-family:'Playfair Display',serif;color:var(--cream);font-size:1rem;margin-bottom:.5rem;}
+.upc p{font-size:.78rem;color:var(--muted);line-height:1.8;}
+.upc-price{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--gold);margin-top:1rem;}
+.menu-note{text-align:center;margin-top:3rem;font-size:.72rem;color:var(--muted);letter-spacing:.12em;}
+
+/* ══ INFO ══ */
+#info{background:var(--bg);padding:6rem 3rem;transition:background var(--t);}
+.info-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.ib h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.1em;color:var(--gold);margin-bottom:2rem;}
+.ir{display:flex;gap:1.2rem;padding:1.1rem 0;border-bottom:1px solid var(--border);}
+.ir:last-of-type{border-bottom:none;}
+.ilbl{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);min-width:68px;padding-top:3px;opacity:.8;flex-shrink:0;}
+.ival{font-size:.85rem;line-height:1.9;color:var(--text);font-weight:300;}
+.ival a{color:var(--gold);text-decoration:none;}
+.ival a:hover{opacity:.7;}
+.closed{color:var(--red)!important;font-size:.8rem;}
+.ibtns{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;}
+
+/* map box */
+.mapbox{display:flex;flex-direction:column;border:1px solid var(--border);overflow:hidden;transition:border-color .3s;background:var(--bg3);}
+.mapbox:hover{border-color:var(--gold);}
+.map-top{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:3rem 2rem;}
+.map-pin{font-size:2.8rem;}
+.map-lbl{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
+.map-addr{font-size:.78rem;color:var(--muted);text-align:center;line-height:1.9;}
+.map-btns{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);}
+.map-btn{padding:1rem;text-align:center;text-decoration:none;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s;border:none;cursor:pointer;font-family:'Noto Serif TC',serif;}
+.map-btn.gold{background:var(--gold);color:#0d0c0a;font-weight:500;border-right:1px solid rgba(0,0,0,.1);}
+.map-btn.gold:hover{background:var(--gold2);}
+.map-btn.out{background:transparent;color:var(--gold);}
+.map-btn.out:hover{background:var(--hover);}
+
+/* ══ FOOTER ══ */
+footer{padding:2.5rem 3rem;border-top:1px solid var(--border);text-align:center;background:var(--bg2);transition:background var(--t);}
+.fsoc{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1.2rem;}
+.flink{color:var(--muted);text-decoration:none;font-size:.72rem;letter-spacing:.15em;transition:color .25s;}
+.flink:hover{color:var(--gold);}
+footer p{font-size:.68rem;color:var(--muted);letter-spacing:.15em;}
+
+/* ══ ANIM ══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+.rev{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease;}
+.rev.on{opacity:1;transform:translateY(0);}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:768px){
+  nav{padding:1rem 1.2rem;}
+  .nav-links{display:none;}
+  .story-in{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem;}
+  .pillars{grid-template-columns:1fr;padding:3rem 1.5rem;}
+  #menu{padding:4rem 1.5rem;}
+  .two-col{grid-template-columns:1fr;}
+  #info{padding:4rem 1.5rem;}
+  .info-in{grid-template-columns:1fr;gap:3rem;}
+  .map-btns{grid-template-columns:1fr;}
+  .map-btn.gold{border-right:none;border-bottom:1px solid rgba(0,0,0,.1);}
+  footer{padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">法堡<small>FABAO BURGERSHOP</small></a>
+  <div class="nav-r">
+    <ul class="nav-links">
+      <li><a href="#story">關於</a></li>
+      <li><a href="#menu">菜單</a></li>
+      <li><a href="#info">資訊</a></li>
+      <li><a href="https://www.facebook.com/share/1BRk2WaZEb/" target="_blank">Facebook</a></li>
+    </ul>
+    <div class="tog">
+      <button class="tog-btn on" id="btnD" onclick="setTheme('dark')">🌙</button>
+      <button class="tog-btn" id="btnL" onclick="setTheme('light')">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-c">
+    <p class="eyebrow">高雄左營 ✦ 法式手工漢堡</p>
+    <h1 class="hero-title">法堡<em>FABAO</em></h1>
+    <p class="tagline">法國主廚工藝 × 台灣在地食材 × 純粹的滿足</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn btn-gold">探索菜單</a>
+      <a href="https://www.facebook.com/share/1BRk2WaZEb/" target="_blank" class="btn btn-outline">Facebook 粉絲頁</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-in">
+    <div class="rev">
+      <span class="badge">我們的故事</span>
+      <h2>法國廚藝世家，<em>在台灣</em>的漢堡革命</h2>
+      <p>老闆 Nico 來自法國，廚師世家出身，祖父曾任巴黎萬豪酒店主廚，自幼習得扎實的法式烹飪工藝。初來台灣時，在瑞豐夜市以法式可麗餅與千層蛋糕驚豔眾人，佳評如潮。</p>
+      <p>如今在左營勝利路創立法堡，將法式精神與台灣在地食材融合：麵包每日現烤、美乃滋親手調製、煙燻培根來自台東龍眼木窯烤，每一顆漢堡都傾注主廚的心血與熱情。</p>
+      <p>Uber Eats 評價 ⭐ 4.96 星，高雄漢堡首選之一。</p>
+    </div>
+    <div class="rev">
+      <div class="sf">
+        <div class="corn tl"></div><div class="corn tr"></div>
+        <div class="corn bl"></div><div class="corn br"></div>
+        <div class="sf-icon">🍔</div>
+        <div class="sf-lbl">HANDCRAFTED IN KAOHSIUNG</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-row"><div class="div-line"></div><div class="div-dia"></div><div class="div-line"></div></div>
+
+<!-- PILLARS -->
+<div class="pillars">
+  <div class="pillar rev"><div class="p-icon">🥖</div><h3>法國主廚手工麵包</h3><p>每日新鮮現烤，外酥內軟，蓬鬆層次遠勝市售，是法堡風味的靈魂根基。</p></div>
+  <div class="pillar rev"><div class="p-icon">🥩</div><h3>100% 美國特選牛絞肉</h3><p>低脂牛肉現點現煎，180g 起步，鮮嫩多汁，無任何人工添加，純粹原味。</p></div>
+  <div class="pillar rev"><div class="p-icon">🥚</div><h3>每日新鮮手打美乃滋</h3><p>法式手打美乃滋，濃郁細滑，另有墨西哥辣椒口味，是法堡的獨家秘密武器。</p></div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="sec-head rev">
+    <p class="sec-eye">精選菜單 MENU</p>
+    <h2 class="sec-title">每一口，都是藝術</h2>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="switchTab('b',this)">🍔 漢堡系列</button>
+    <button class="tab" onclick="switchTab('d',this)">🎂 甜點 &amp; 飲品</button>
+    <button class="tab" onclick="switchTab('u',this)">⬆️ 升級加購</button>
+  </div>
+
+  <!-- BURGERS -->
+  <div class="panel bg-grid on" id="pb">
+
+    <div class="mc rev">
+      <span class="ctag">👑 招牌必點</span>
+      <h3>皇家煙燻培根牛肉漢堡<small>ROYAL SMOKED BACON BEEF BURGER</small></h3>
+      <p>法國主廚手工麵包、雙倍牛肉排、台東龍眼木窯烤手工煙燻培根、特選起司、炒洋蔥、新鮮生菜、番茄、多力多滋，手打美乃滋</p>
+      <div class="cb"><div class="cprice">招牌<small>4層肉肉</small></div><span class="cbadge">必點</span></div>
+    </div>
+
+    <div class="mc rev">
+      <span class="ctag">🥩 牛肉</span>
+      <h3>法堡牛肉漢堡<small>FABAO BEEF BURGER</small></h3>
+      <p>法國主廚手工漢堡麵包、100% 特選美國低脂牛絞肉 180g、手打新鮮美乃滋、特選起司片、美生菜、番茄片、多力多滋</p>
+      <div class="cb"><div class="cprice">$240</div></div>
+    </div>
+
+    <div class="mc rev">
+      <span class="ctag">💪 雙倍</span>
+      <h3>雙倍牛肉漢堡<small>DOUBLE BEEF BURGER</small></h3>
+      <p>法國主廚手工漢堡麵包、雙倍 100% 特選美國低脂牛絞肉 360g、手打新鮮美乃滋、特選起司片、生菜、番茄片、多力多滋</p>
+      <div class="cb"><div class="cprice">$300</div><span class="cbadge">360g</span></div>
+    </div>
+
+    <div class="mc rev">
+      <span class="ctag">🥓 培根</span>
+      <h3>手工煙燻培根牛肉漢堡<small>SMOKED BACON BEEF BURGER</small></h3>
+      <p>法國主廚手工漢堡麵包、100% 特選美國低脂牛絞肉 180g、台東 Z 龍眼木窯烤手工煙燻培根、手打新鮮美乃滋、特選起司片、美生菜、番茄片、多力多滋</p>
+      <div class="cb"><div class="cprice">熱門<small>必點</small></div></div>
+    </div>
+
+    <div class="mc rev">
+      <span class="ctag">🔥 BBQ 牛</span>
+      <h3>BBQ 醬法堡牛肉漢堡<small>BARBECUE FABAO BEEF BURGER</small></h3>
+      <p>法國主廚手工漢堡麵包、100% 特選美國低脂牛絞肉 180g、手打新鮮美乃滋 + 美式烤肉醬、特選起司片、美生菜、番茄片、多力多滋</p>
+      <div class="cb"><div class="cprice">BBQ<small>牛肉</small></div></div>
+    </div>
+
+    <div class="mc rev">
+      <span class="ctag">👸 淑女款</span>
+      <h3>淑女牛肉漢堡<small>LADY BEEF BURGER</small></h3>
+      <p>法國主廚手工漢堡麵包、100% 特選美國低脂牛絞肉 90g（單片）、手打新鮮美乃滋、特選起司片、美生菜、番茄片、多力多滋，份量輕盈</p>
+      <div class="cb"><div class="cprice">90g<small>輕盈版</small></div><span class="cbadge">單片肉排</span></div>
+    </div>
+
+    <div class="mc rev">
+      <span class="ctag">🐷 豬肉</span>
+      <h3>法堡豬肉漢堡<small>FABAO PORK BURGER</small></h3>
+      <p>法國主廚手工漢堡麵包、台灣豬肉排、手打新鮮美乃滋、陳年切達起司片、美生菜、番茄片、多力多滋，口感鮮嫩清香</p>
+      <div class="cb"><div class="cprice">豬肉<small>清香款</small></div></div>
+    </div>
+
+    <div class="mc rev">
+      <span class="ctag">💪 豬肉雙倍</span>
+      <h3>雙倍豬肉漢堡<small>DOUBLE PORK BURGER</small></h3>
+      <p>法國主廚手工漢堡麵包、雙倍特選豬絞肉 360g、手打新鮮美乃滋、特選起司片、生菜、番茄片、多力多滋</p>
+      <div class="cb"><div class="cprice">雙倍<small>豬肉</small></div><span class="cbadge">360g</span></div>
+    </div>
+
+    <div class="mc rev">
+      <span class="ctag">🔥 BBQ 豬</span>
+      <h3>BBQ 醬法堡豬肉漢堡<small>BARBECUE FABAO PORK BURGER</small></h3>
+      <p>法國主廚手工漢堡麵包、特選豬絞肉 180g、手打新鮮美乃滋 + 美式烤肉醬、特選起司片、美生菜、番茄片、多力多滋</p>
+      <div class="cb"><div class="cprice">BBQ<small>豬肉</small></div></div>
+    </div>
+
+  </div>
+
+  <!-- DESSERTS & DRINKS -->
+  <div class="panel two-col" id="pd">
+    <div class="mls rev">
+      <h4>🎂 手作甜點</h4>
+      <div class="mli">
+        <div class="mi">
+          <div class="iname">千層蛋糕<small>MILLE-CRÊPE CAKE</small></div>
+          <div class="idesc">老闆與闆娘親手製作，口味有彩虹、OREO 奧利奧、仙人掌（天然色素），來自瑞豐夜市時代的招牌甜點</div>
+        </div>
+        <div class="iprice">詢問</div>
+      </div>
+      <div class="mli">
+        <div class="mi">
+          <div class="iname">比利時巧克力軟芯布朗尼<small>BELGIAN CHOCOLATE BROWNIE</small></div>
+          <div class="idesc">比利時頂級巧克力製作，外層微酥、內層濕潤軟芯，搭配棉花糖的黏感及甜香，入口即化</div>
+        </div>
+        <div class="iprice">手作</div>
+      </div>
+      <div class="mli">
+        <div class="mi">
+          <div class="iname">法式手工馬卡龍<small>FRENCH MACARONS</small></div>
+          <div class="idesc">酥脆外殼帶黏牙感，內餡綿密好吃，多種口味包括濃郁巧克力餡，來自主廚法式烘焙傳承</div>
+        </div>
+        <div class="iprice" style="text-align:right;line-height:1.8">1顆 $60<br><small style="font-size:.65rem;color:var(--muted)">6顆 $300<br>2盒 $550</small></div>
+      </div>
+    </div>
+
+    <div class="mls rev">
+      <h4>🥤 飲品</h4>
+      <div class="mli">
+        <div class="mi">
+          <div class="iname">老闆特製康普茶<small>HOMEMADE KOMBUCHA</small></div>
+          <div class="idesc">法國老闆親自特製，酸勁十足、酸酸甜甜，平衡肉感、幫助消化，套餐可加價換購，強烈推薦</div>
+        </div>
+        <div class="iprice">+$60</div>
+      </div>
+      <div class="mli">
+        <div class="mi">
+          <div class="iname">可樂 / 雪碧<small>COLA / SPRITE</small></div>
+          <div class="idesc">套餐指定飲料，經典美式搭配</div>
+        </div>
+        <div class="iprice">套餐附</div>
+      </div>
+      <div class="mli">
+        <div class="mi">
+          <div class="iname">季節限定飲品<small>SEASONAL DRINKS</small></div>
+          <div class="idesc">不定期推出季節限定，請至 Facebook 粉絲頁查看最新品項</div>
+        </div>
+        <div class="iprice">詢問</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPGRADES -->
+  <div class="panel up-grid" id="pu">
+    <div class="upc rev"><div class="upc-icon">🍟</div><h4>套餐升級一</h4><p>漢堡 + 薯條（黑胡椒鹹香，沾美乃滋超順口）+ 指定飲料一罐</p><div class="upc-price">+ $90</div></div>
+    <div class="upc rev"><div class="upc-icon">🎂</div><h4>套餐升級二</h4><p>漢堡 + 手工甜點 + 指定飲料一罐（甜點與飲料組合）</p><div class="upc-price">+ $90</div></div>
+    <div class="upc rev"><div class="upc-icon">💪</div><h4>升級雙倍漢堡</h4><p>任意漢堡升級為雙倍肉量（180g → 360g），份量加倍、滿足加倍</p><div class="upc-price">+ $100</div></div>
+    <div class="upc rev"><div class="upc-icon">🍵</div><h4>換特製康普茶</h4><p>套餐飲料升級為老闆特製酸甜康普茶，平衡油膩感，消化更舒適</p><div class="upc-price">+ $60</div></div>
+  </div>
+
+  <p class="menu-note rev">✦ 所有餐點現點現做 ✦ 可依個人口味客製化加料 ✦ 完整最新菜單請見 Facebook 粉絲頁</p>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="sec-head rev">
+    <p class="sec-eye">找到我們</p>
+    <h2 class="sec-title">來訪資訊</h2>
+  </div>
+  <div class="info-in">
+    <div class="rev">
+      <div class="ib">
+        <h3>左營勝利店</h3>
+        <div class="ir">
+          <span class="ilbl">地址</span>
+          <span class="ival">813 高雄市左營區勝利路 41-1 號<br><small style="color:var(--muted)">（美國學校旁，鄰近蓮池潭）</small></span>
+        </div>
+        <div class="ir">
+          <span class="ilbl">電話</span>
+          <span class="ival"><a href="tel:0983579668">0983-579-668</a></span>
+        </div>
+        <div class="ir">
+          <span class="ilbl">營業</span>
+          <span class="ival">
+            週三　11:00 – 21:30<br>
+            週四　11:00 – 22:00<br>
+            週五 / 六 / 日　11:00 – 23:30<br>
+            <span class="closed">週一 / 週二　公休</span>
+          </span>
+        </div>
+        <div class="ir">
+          <span class="ilbl">停車</span>
+          <span class="ival">城峰路旁公有停車場<br>美國學校旁路邊停車</span>
+        </div>
+        <div class="ir">
+          <span class="ilbl">用餐</span>
+          <span class="ival">內用 / 外帶 / Uber Eats 外送<br>露天用餐區，氛圍 chill</span>
+        </div>
+        <div class="ibtns">
+          <a href="https://www.facebook.com/share/1BRk2WaZEb/" target="_blank" class="btn btn-gold">Facebook 粉絲頁</a>
+          <a href="https://maps.app.goo.gl/XFxeeiGgvRDfQDeT7" target="_blank" class="btn btn-outline">Google 地圖</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev">
+      <div class="mapbox">
+        <div class="map-top">
+          <div class="map-pin">📍</div>
+          <div class="map-lbl">法堡左營勝利店</div>
+          <div class="map-addr">高雄市左營區勝利路 41-1 號<br>美國學校旁 ✦ 蓮池潭附近<br><small style="color:var(--muted)">Uber Eats ⭐ 4.96 星</small></div>
+        </div>
+        <div class="map-btns">
+          <a href="https://www.facebook.com/share/1BRk2WaZEb/" target="_blank" class="map-btn gold">Facebook</a>
+          <a href="https://maps.app.goo.gl/XFxeeiGgvRDfQDeT7" target="_blank" class="map-btn out">導航前往</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fsoc">
+    <a href="https://www.facebook.com/share/1BRk2WaZEb/" target="_blank" class="flink">Facebook 粉絲頁</a>
+    <span style="color:var(--border)">✦</span>
+    <a href="https://maps.app.goo.gl/XFxeeiGgvRDfQDeT7" target="_blank" class="flink">Google Maps</a>
+  </div>
+  <p>© 法堡 FABAO BURGERSHOP ✦ 813 高雄市左營區勝利路 41-1 號</p>
+</footer>
+
+<script>
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('btnD').classList.toggle('on',t==='dark');
+  document.getElementById('btnL').classList.toggle('on',t==='light');
+  try{localStorage.setItem('fabao-theme',t);}catch(e){}
+}
+(function(){try{const s=localStorage.getItem('fabao-theme');if(s)setTheme(s);}catch(e){}})();
+
+function switchTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+const ro=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');ro.unobserve(x.target);}});
+},{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
